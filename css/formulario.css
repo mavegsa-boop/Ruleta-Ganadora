@@ -1,0 +1,38 @@
+.datos { gap: 6px; }
+.datos-correo { text-align: center; font-size: 16px; overflow-wrap: anywhere; }
+
+#formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--blanco);
+  color: var(--azul-hondo);
+}
+
+.campo label { display: block; margin-bottom: 4px; font-weight: 700; font-size: 17px; }
+
+.campo input,
+.campo select {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 2px solid #7d95a6;
+  border-radius: 10px;
+  background-color: var(--blanco);
+  color: var(--azul-hondo);
+  font: 500 18px "Baloo 2", system-ui, sans-serif;
+}
+.campo input::placeholder { color: #5f7686; }
+.campo input:focus-visible,
+.campo select:focus-visible { border-color: var(--azul); outline: 3px solid var(--celeste); outline-offset: 0; }
+.campo [aria-invalid="true"] { border-color: var(--rojo); }
+
+.campo-error { color: var(--rojo); font-size: 15px; }
+.campo-error:empty { display: none; }
+
+#formulario .boton { margin-top: 4px; }
+#formulario .boton:focus-visible { outline-color: var(--azul); }
+#formulario .error { background: #fdeceb; }

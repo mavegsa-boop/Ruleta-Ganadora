@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ruleta Ganadora | Mavegsa</title>
+  <meta name="description" content="Registra tu compra, gira la ruleta y gana un premio.">
+  <meta name="theme-color" content="#00619f">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/icono-192.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="fuentes/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/inicio.css">
+  <link rel="stylesheet" href="css/formulario.css">
+  <link rel="stylesheet" href="css/ruleta.css">
+  <link rel="stylesheet" href="css/premio.css">
+</head>
+<body>
+  <p id="aviso-prueba" class="aviso-prueba" hidden>Modo de prueba: los premios no son reales</p>
+
+  <main>
+    <!-- 1. Inicio de sesión -->
+    <section id="pantalla-inicio" class="pantalla inicio">
+      <h1 tabindex="-1">Ruleta Ganadora</h1>
+      <img class="inicio-mavi" src="img/mavi-ruleta.webp" width="798" height="1178" alt="Mavi, la mascota de Mavegsa, apoyado sobre la ruleta">
+      <div class="inicio-acceso">
+        <p>Entra con tu cuenta de Google para participar.</p>
+        <div id="boton-google" class="boton-google"></div>
+        <button id="entrar-prueba" class="enlace" type="button" hidden>Entrar sin cuenta (solo prueba)</button>
+        <p id="error-inicio" class="error" role="alert"></p>
+        <a id="enlace-privacidad" class="enlace" target="_blank" rel="noopener" hidden>Política de privacidad</a>
+      </div>
+    </section>
+
+    <!-- 2. Datos del cliente -->
+    <section id="pantalla-datos" class="pantalla datos" hidden>
+      <h1 tabindex="-1">Tus datos</h1>
+      <p id="correo-cliente" class="datos-correo"></p>
+      <form id="formulario" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre y apellido</label>
+          <input id="nombre" name="nombre" autocomplete="name" autocapitalize="words" maxlength="80" aria-describedby="error-nombre">
+          <p id="error-nombre" class="campo-error"></p>
+        </div>
+        <div class="campo">
+          <label for="dni">DNI</label>
+          <input id="dni" name="dni" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="8 dígitos" aria-describedby="error-dni">
+          <p id="error-dni" class="campo-error"></p>
+        </div>
+        <div class="campo">
+          <label for="factura">Número de factura</label>
+          <input id="factura" name="factura" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="13" placeholder="F011-3456" aria-describedby="error-factura">
+          <p id="error-factura" class="campo-error"></p>
+        </div>
+        <div class="campo">
+          <label for="sucursal">Sucursal</label>
+          <select id="sucursal" name="sucursal" aria-describedby="error-sucursal"></select>
+          <p id="error-sucursal" class="campo-error"></p>
+        </div>
+        <button id="enviar-datos" class="boton" type="submit">Continuar a la ruleta</button>
+        <p id="error-datos" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- 3. Ruleta -->
+    <section id="pantalla-ruleta" class="pantalla juego" hidden>
+      <h1 id="titulo-ruleta" tabindex="-1">Gira y gana</h1>
+      <div class="ruleta">
+        <img class="ruleta-fondo" src="img/mavi-ruleta.webp" width="798" height="1178" alt="">
+        <svg id="aspas" class="ruleta-aspas" viewBox="-367 -367 734 734" role="img" aria-label="Premios de la ruleta"></svg>
+        <img class="ruleta-centro" src="img/centro.webp" width="240" height="240" alt="">
+        <svg class="ruleta-flecha" viewBox="0 0 60 64" aria-hidden="true"><path d="M5 5h50L30 58z"/></svg>
+      </div>
+      <button id="girar" class="boton" type="button">Girar la ruleta</button>
+      <p id="error-ruleta" class="error" role="alert"></p>
+    </section>
+  </main>
+
+  <!-- 4. Premio -->
+  <dialog id="premio" class="premio" aria-labelledby="premio-titulo">
+    <div id="confeti" class="confeti" aria-hidden="true"></div>
+    <h2 id="premio-titulo">¡Felicitaciones!</h2>
+    <p id="premio-texto">Ganaste</p>
+    <p id="premio-nombre" class="premio-nombre"></p>
+    <p id="premio-detalle" class="premio-detalle"></p>
+    <button id="cerrar-premio" class="boton" type="button">Listo</button>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/sesion.js"></script>
+  <script src="js/formulario.js"></script>
+  <script src="js/ruleta.js"></script>
+  <script src="js/premio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

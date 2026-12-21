@@ -1,0 +1,53 @@
+.juego { align-items: center; justify-content: space-between; gap: 14px; }
+
+/* La imagen mide 798 x 1178 y el centro de la rueda está en (401, 777).
+   Los porcentajes de abajo salen de esas medidas. */
+.ruleta {
+  position: relative;
+  width: min(100%, 47vh);
+  width: min(100%, 47dvh);
+  aspect-ratio: 798 / 1178;
+  overflow: hidden; /* las esquinas del SVG al girar no deben ensanchar la página */
+}
+.ruleta-fondo { display: block; width: 100%; height: 100%; }
+
+.ruleta-aspas,
+.ruleta-centro {
+  position: absolute;
+  left: 50.25%;
+  top: 65.96%;
+  height: auto;
+}
+.ruleta-aspas {
+  width: 91.98%;
+  margin: -45.99% 0 0 -45.99%;
+  border-radius: 50%;
+  transform: rotate(0deg);
+  will-change: transform;
+}
+.ruleta-centro { width: 30.08%; margin: -15.04% 0 0 -15.04%; }
+
+.ruleta-flecha {
+  position: absolute;
+  left: 50.25%;
+  top: 34.3%;
+  width: 8%;
+  margin-left: -4%;
+  overflow: visible;
+}
+.ruleta-flecha path {
+  fill: var(--blanco);
+  stroke: var(--azul-hondo);
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+
+/* Giro continuo mientras responde el servidor */
+.ruleta-aspas.girando { animation: vuelta .9s linear infinite; }
+@keyframes vuelta { to { transform: rotate(360deg); } }
+
+.aspa-texto { font: 700 34px/1 "Baloo 2", system-ui, sans-serif; text-anchor: middle; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ruleta-aspas.girando { animation-duration: 6s; }
+}
