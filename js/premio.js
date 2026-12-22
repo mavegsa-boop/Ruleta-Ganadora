@@ -44,7 +44,7 @@ window.Premio = (() => {
       const primero = (nombre || "").split(" ")[0];
       mostrar({
         titulo: primero ? `¡Felicitaciones, ${primero}!` : "¡Felicitaciones!",
-        texto: "Ganaste",
+        texto: "Te ganaste",
         premio: premio.nombre,
         detalle: [sucursal, factura && `Comprobante ${factura}`].filter(Boolean).join("\n"),
         token,
