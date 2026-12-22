@@ -4,6 +4,7 @@
   const $ = (id) => document.getElementById(id);
   let credencial = "";
   let pendientes = [];
+  let editando = ""; // sucursal que se está editando (vacío = no hay edición)
 
   async function pedir(accion, datos = {}) {
     let r;
@@ -72,6 +73,14 @@
       fecha.textContent = `Actualizada: ${c.actualizada}`;
       card.append(cab, lista, fecha);
       if (c.estado === "Enviado") {
+        const lapiz = document.createElement("button");
+        lapiz.className = "editar";
+        lapiz.type = "button";
+        lapiz.setAttribute("aria-label", `Editar ${c.sucursal}`);
+        lapiz.textContent = "✎ EDITAR";
+        lapiz.addEventListener("click", () => empezarEdicion(c));
+        cab.insertBefore(lapiz, cab.querySelector(".chip").nextSibling);
+
         const llego = document.createElement("button");
         llego.className = "boton llego";
         llego.type = "button";
@@ -93,6 +102,32 @@
       return card;
     }));
   }
+
+  // Carga en el formulario los ítems Enviado de la card, para corregirlos antes de que llegue.
+  function empezarEdicion(c) {
+    const sucursal = c.sucursal;
+    editando = sucursal;
+    $("sucursal").value = sucursal;
+    $("sucursal").dataset.anterior = sucursal;
+    pendientes = c.items.filter((it) => it.estado === "Enviado").map((it) => ({ marca: it.marca, item: it.item, cantidad: it.cantidad }));
+    pintarPendientes();
+    $("guardar").textContent = "GUARDAR CAMBIOS";
+    $("cancelar").hidden = false;
+    $("titulo-form").textContent = `Editando ${sucursal}`;
+    $("error").textContent = "";
+    $("contenido").querySelector(".formulario").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function terminarEdicion() {
+    editando = "";
+    pendientes = [];
+    $("guardar").textContent = "GUARDAR";
+    $("cancelar").hidden = true;
+    $("titulo-form").textContent = "Nueva distribución";
+    pintarPendientes();
+  }
+
+  $("cancelar").addEventListener("click", terminarEdicion);
 
   async function entrar(token) {
     credencial = token;
@@ -126,6 +161,7 @@
       $("sucursal").value = $("sucursal").dataset.anterior;
       return;
     }
+    if (editando) terminarEdicion();
     pendientes = [];
     $("sucursal").dataset.anterior = $("sucursal").value;
     pintarPendientes();
@@ -135,7 +171,9 @@
     $("error").textContent = "";
     $("guardar").disabled = true;
     try {
-      const r = await pedir("distribucionGuardar", { sucursal: $("sucursal").value, items: pendientes });
+      const accion = editando ? "distribucionEditar" : "distribucionGuardar";
+      const r = await pedir(accion, { sucursal: $("sucursal").value, items: pendientes });
+      if (editando) terminarEdicion();
       pendientes = [];
       pintarPendientes();
       pintarCards(r.cards);
