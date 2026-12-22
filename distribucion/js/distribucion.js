@@ -37,9 +37,36 @@
       quitar.type = "button";
       quitar.textContent = "Quitar";
       quitar.addEventListener("click", () => { pendientes.splice(i, 1); pintarPendientes(); });
+      const cant = document.createElement("input");
+      cant.type = "number";
+      cant.min = "1";
+      cant.max = "9999";
+      cant.value = String(p.cantidad);
+      cant.className = "cant-linea";
+      cant.setAttribute("aria-label", `Cantidad de ${p.item}`);
+      cant.addEventListener("change", () => {
+        const v = Math.floor(Number(cant.value));
+        if (v >= 1 && v <= 9999) { pendientes[i].cantidad = v; } else { cant.value = String(p.cantidad); }
+        pintarPendientes();
+      });
+      const tdCant = document.createElement("td");
+      tdCant.className = "num";
+      tdCant.append(cant);
+      const editar = document.createElement("button");
+      editar.className = "editar-linea";
+      editar.type = "button";
+      editar.textContent = "Cambiar";
+      editar.addEventListener("click", () => {
+        $("marca").value = p.marca;
+        $("item").value = p.item;
+        $("cantidad").value = String(p.cantidad);
+        pendientes.splice(i, 1);
+        pintarPendientes();
+        $("item").focus();
+      });
       const td = document.createElement("td");
-      td.append(quitar);
-      tr.append(celda(p.marca), celda(p.item), celda(String(p.cantidad), "num"), td);
+      td.append(editar, " ", quitar);
+      tr.append(celda(p.marca), celda(p.item), tdCant, td);
       return tr;
     }));
     $("vacio").hidden = pendientes.length > 0;
