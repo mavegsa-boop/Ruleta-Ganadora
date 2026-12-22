@@ -1,9 +1,10 @@
-// Orden de la página: inicio de sesión, datos, ruleta y premio.
+// Orden de la página: inicio de sesión, datos, ruleta y resultado.
 (() => {
   const $ = (id) => document.getElementById(id);
   const pantallas = ["inicio", "datos", "ruleta"];
   let cliente = {};
   let ganado = null;
+  let girando = false;
 
   function ir(nombre) {
     pantallas.forEach((p) => { $(`pantalla-${p}`).hidden = p !== nombre; });
@@ -16,7 +17,7 @@
     ir("ruleta");
   }
 
-  // Bloquea el botón y muestra el error del servidor si lo hay.
+  // Bloquea el botón mientras espera y muestra el error del servidor si lo hay.
   async function conBoton(boton, textoEspera, cajaError, tarea) {
     const texto = boton.textContent;
     boton.disabled = true;
@@ -24,6 +25,7 @@
     cajaError.textContent = "";
     try {
       await tarea();
+      boton.textContent = texto;
     } catch (e) {
       cajaError.textContent = e.message;
       boton.textContent = texto;
@@ -43,7 +45,9 @@
       const r = await Api.iniciar(token);
       cliente = { nombre: r.nombre, sucursal: r.sucursal, factura: r.factura };
       if (r.estado === "jugado") {
-        Premio.mostrar({ ...cliente, premio: r.premio, yaJugo: true });
+        Premio.jugado({ ...cliente, premio: r.premio, token: r.token, entrega: r.entrega });
+      } else if (r.estado === "espera") {
+        Premio.espera({ hasta: r.hasta });
       } else if (r.estado === "registrado") {
         abrirRuleta(r.premios);
       } else {
@@ -62,30 +66,39 @@
   Formulario.preparar((datos) =>
     conBoton($("enviar-datos"), "Validando…", $("error-datos"), async () => {
       const r = await Api.registrar(datos);
-      cliente = datos;
+      cliente = { nombre: datos.nombre, sucursal: datos.sucursal, factura: `${datos.tipo} ${datos.correlativo}` };
       abrirRuleta(r.premios);
     })
   );
 
   async function girar() {
+    if (girando) return;
+    girando = true;
     Ruleta.empezar();
     let r;
     try {
       r = await Api.girar();
     } catch (e) {
       Ruleta.cancelar();
+      girando = false;
       throw e;
     }
-    await Ruleta.detenerEn(r.premio);
+    await Ruleta.detenerEn(r.perdio ? null : r.premio);
+    girando = false;
+    if (r.perdio) {
+      $("titulo-ruleta").textContent = "Sigue intentando";
+      $("girar").hidden = true;
+      Premio.perdio({ hasta: r.hasta });
+      return;
+    }
     ganado = r.premio;
     $("titulo-ruleta").textContent = "¡Ganaste!";
     $("girar").textContent = "Ver mi premio";
-    Premio.mostrar({ ...cliente, premio: ganado });
+    Premio.ganado({ ...cliente, premio: ganado, token: r.token });
   }
 
-  // Después de girar, el mismo botón solo vuelve a abrir el premio.
   $("girar").addEventListener("click", () => {
-    if (ganado) Premio.mostrar({ ...cliente, premio: ganado });
+    if (ganado) Premio.ganado({ ...cliente, premio: ganado, token: "" });
     else conBoton($("girar"), "Girando…", $("error-ruleta"), girar);
   });
 

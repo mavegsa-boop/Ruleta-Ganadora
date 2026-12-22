@@ -1,0 +1,27 @@
+.asesor { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; padding: 16px; box-sizing: border-box; }
+.tarjeta { background: var(--blanco); color: var(--azul-hondo); border-radius: 18px; padding: 20px; margin: 0 auto; width: 100%; max-width: 520px; }
+.tarjeta h1 { color: var(--azul-hondo); font-size: 26px; line-height: 1.1; text-align: center; margin-bottom: 10px; }
+.tarjeta label { display: block; margin: 10px 0 4px; font-weight: 700; }
+.tarjeta input {
+  width: 100%; height: 50px; padding: 0 12px; border: 2px solid #7d95a6; border-radius: 10px;
+  font: 600 18px "Baloo 2", system-ui, sans-serif; color: var(--azul-hondo);
+}
+.tarjeta .boton { margin-top: 14px; }
+.boton.secundario { background: var(--azul); color: var(--blanco); }
+.boton.peligro { background: var(--rojo); color: var(--blanco); }
+.enlace { color: var(--azul); }
+.info { margin: 0 0 12px; font-size: 16px; }
+.error { color: var(--rojo); font-size: 16px; margin-top: 12px; }
+.error:empty { display: none; }
+.estado { margin: 12px 0; padding: 12px; border-radius: 10px; font-weight: 700; text-align: center; background: #eef4f8; }
+.tabla-wrap { overflow-x: auto; margin-bottom: 14px; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tabla th, .tabla td { padding: 8px 6px; border-bottom: 1px solid #d5dde3; text-align: left; }
+.tabla tbody tr { cursor: pointer; }
+.tabla tbody tr:hover, .tabla tbody tr:focus { background: #eef4f8; }
+.tabla .vencido { color: var(--rojo); }
+.detalle { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 16px; }
+.detalle dt { font-weight: 700; }
+.detalle dd { margin: 0; overflow-wrap: anywhere; }
+.acciones { display: flex; flex-direction: column; gap: 10px; }
+.acciones .boton { margin-top: 0; }

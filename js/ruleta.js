@@ -104,9 +104,10 @@ window.Ruleta = (() => {
     },
     empezar() { disco.classList.add("girando"); },
     cancelar() { congelar(); },
+    // premio null: la ruleta se detiene en cualquier aspa, sin premio (sigue intentando).
     detenerEn(premio) {
       const paso = 360 / aspas.length;
-      const indice = elegirAspa(premio);
+      const indice = premio ? elegirAspa(premio) : Math.floor(Math.random() * aspas.length);
       const desvio = (Math.random() - 0.5) * paso * 0.6;
       const actual = congelar();
       const destino = ((-indice * paso + desvio - actual) % 360 + 360) % 360;

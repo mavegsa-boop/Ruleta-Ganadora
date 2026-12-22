@@ -47,3 +47,14 @@
   .premio[open] { animation: none; }
   .confeti { display: none; }
 }
+
+.bloque-asesor {
+  margin: 12px 0 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #eef4f8;
+}
+.asesor-titulo { font-size: 20px; font-weight: 800; }
+.asesor-texto { font-size: 16px; margin: 4px 0 10px; }
+.qr { display: block; margin: 0 auto; width: 200px; height: 200px; }
+.premio-espera { margin: 10px 0 14px; font-size: 18px; font-weight: 700; }

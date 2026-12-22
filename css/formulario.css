@@ -36,3 +36,23 @@
 #formulario .boton { margin-top: 4px; }
 #formulario .boton:focus-visible { outline-color: var(--azul); }
 #formulario .error { background: #fdeceb; }
+
+.factura { border: 0; margin: 0; padding: 0; }
+.factura legend { padding: 0; margin-bottom: 6px; font-weight: 700; font-size: 17px; }
+.factura-fila { display: grid; grid-template-columns: 1.1fr .8fr 1.3fr; gap: 8px; align-items: end; }
+.factura-fila label span { display: block; margin-bottom: 4px; font-size: 15px; font-weight: 700; }
+.factura-fila select,
+.factura-fila input,
+.factura-serie output {
+  display: block;
+  width: 100%;
+  height: 50px;
+  padding: 0 10px;
+  border: 2px solid #7d95a6;
+  border-radius: 10px;
+  background: var(--blanco);
+  color: var(--azul-hondo);
+  font: 600 18px "Baloo 2", system-ui, sans-serif;
+  line-height: 46px;
+}
+.factura-serie output { background: #eef4f8; text-align: center; }

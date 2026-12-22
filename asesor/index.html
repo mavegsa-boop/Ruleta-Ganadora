@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Valida el giro | Ruleta Ganadora</title>
+  <meta name="theme-color" content="#00619f">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="css/asesor.css">
+</head>
+<body>
+  <main class="asesor">
+    <!-- 1. Clave del asesor -->
+    <section id="pantalla-clave" class="tarjeta">
+      <h1 tabindex="-1">VALIDA EL GIRO Y PREMIO DEL CLIENTE</h1>
+      <p>Escribe tu clave de asesor para continuar.</p>
+      <form id="form-clave" novalidate>
+        <label for="clave">Clave de asesor</label>
+        <input id="clave" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button class="boton" type="submit">Entrar</button>
+        <p id="error-clave" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- 2. Pendientes de la tienda -->
+    <section id="pantalla-lista" class="tarjeta" hidden>
+      <h1 tabindex="-1">Premios pendientes</h1>
+      <p id="info-asesor" class="info"></p>
+      <p id="sin-pendientes" class="info" hidden>No hay premios pendientes en tu tienda.</p>
+      <div class="tabla-wrap">
+        <table id="tabla-pendientes" class="tabla" hidden>
+          <thead><tr><th>Hora</th><th>Cliente</th><th>Premio</th><th>Comprobante</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <button id="actualizar" class="boton secundario" type="button">Actualizar</button>
+    </section>
+
+    <!-- 3. Detalle de un giro -->
+    <section id="pantalla-detalle" class="tarjeta" hidden>
+      <h1 tabindex="-1">Datos del giro</h1>
+      <dl id="detalle" class="detalle"></dl>
+      <p id="estado-entrega" class="estado" hidden></p>
+      <div id="acciones" class="acciones">
+        <button id="validar" class="boton" type="button">Validar entrega</button>
+        <button id="rechazar" class="boton peligro" type="button">Rechazar</button>
+      </div>
+      <button id="volver" class="enlace" type="button">Volver a la lista</button>
+      <p id="error-detalle" class="error" role="alert"></p>
+    </section>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="js/asesor.js"></script>
+</body>
+</html>

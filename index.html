@@ -44,20 +44,42 @@
           <p id="error-nombre" class="campo-error"></p>
         </div>
         <div class="campo">
+          <label for="celular">Celular</label>
+          <input id="celular" name="celular" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="9" placeholder="9 dígitos" aria-describedby="error-celular">
+          <p id="error-celular" class="campo-error"></p>
+        </div>
+        <div class="campo">
           <label for="dni">DNI</label>
           <input id="dni" name="dni" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="8 dígitos" aria-describedby="error-dni">
           <p id="error-dni" class="campo-error"></p>
-        </div>
-        <div class="campo">
-          <label for="factura">Número de factura</label>
-          <input id="factura" name="factura" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="13" placeholder="F011-3456" aria-describedby="error-factura">
-          <p id="error-factura" class="campo-error"></p>
         </div>
         <div class="campo">
           <label for="sucursal">Sucursal</label>
           <select id="sucursal" name="sucursal" aria-describedby="error-sucursal"></select>
           <p id="error-sucursal" class="campo-error"></p>
         </div>
+        <fieldset class="campo factura">
+          <legend>Comprobante de compra</legend>
+          <div class="factura-fila">
+            <label class="factura-tipo">
+              <span>Tipo</span>
+              <select id="tipo" name="tipo" aria-describedby="error-factura">
+                <option value="">Elige</option>
+                <option value="FV">Factura (FV)</option>
+                <option value="BV">Boleta (BV)</option>
+              </select>
+            </label>
+            <label class="factura-serie">
+              <span>Serie</span>
+              <output id="serie" aria-live="polite">----</output>
+            </label>
+            <label class="factura-numero">
+              <span>Número</span>
+              <input id="correlativo" name="correlativo" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="3456" aria-describedby="error-factura">
+            </label>
+          </div>
+          <p id="error-factura" class="campo-error"></p>
+        </fieldset>
         <button id="enviar-datos" class="boton" type="submit">Continuar a la ruleta</button>
         <p id="error-datos" class="error" role="alert"></p>
       </form>
@@ -77,13 +99,19 @@
     </section>
   </main>
 
-  <!-- 4. Premio -->
+  <!-- 4. Resultado: premio, espera o código para el asesor -->
   <dialog id="premio" class="premio" aria-labelledby="premio-titulo">
     <div id="confeti" class="confeti" aria-hidden="true"></div>
     <h2 id="premio-titulo">¡Felicitaciones!</h2>
     <p id="premio-texto">Ganaste</p>
     <p id="premio-nombre" class="premio-nombre"></p>
     <p id="premio-detalle" class="premio-detalle"></p>
+    <div id="bloque-asesor" class="bloque-asesor" hidden>
+      <p class="asesor-titulo">Comunícate con un asesor en TIENDA</p>
+      <p class="asesor-texto">Muéstrale este código para recibir tu premio. Vence en 24 horas.</p>
+      <img id="qr" class="qr" width="200" height="200" alt="Código QR para el asesor">
+    </div>
+    <p id="premio-espera" class="premio-espera" hidden></p>
     <button id="cerrar-premio" class="boton" type="button">Listo</button>
   </dialog>
 
