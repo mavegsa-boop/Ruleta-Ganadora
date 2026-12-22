@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Distribución | Ruleta Ganadora</title>
+  <meta name="theme-color" content="#00619f">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="css/distribucion.css">
+</head>
+<body>
+  <main class="distribucion">
+    <header class="cabecera">
+      <h1 tabindex="-1">Distribución de premios</h1>
+      <p class="aviso-giro">Gira el celular en horizontal para ver todo mejor.</p>
+    </header>
+
+    <section class="formulario tarjeta" aria-labelledby="titulo-form">
+      <h2 id="titulo-form">Nueva distribución</h2>
+      <form id="form-distribucion" novalidate>
+        <div class="campo">
+          <label for="sucursal">Sucursal</label>
+          <select id="sucursal" required></select>
+        </div>
+        <div class="campo">
+          <label for="marca">Marca</label>
+          <select id="marca" required></select>
+        </div>
+        <div class="campo">
+          <label for="item">Ítem</label>
+          <select id="item" required></select>
+        </div>
+        <div class="campo cantidad">
+          <label for="cantidad">Cantidad</label>
+          <input id="cantidad" type="number" min="1" max="9999" step="1" inputmode="numeric" value="1" required>
+        </div>
+        <button id="agregar" class="boton mas" type="button" aria-label="Agregar ítem a la distribución">+</button>
+      </form>
+
+      <table class="lista" aria-label="Ítems de la distribución en preparación">
+        <thead><tr><th>Marca</th><th>Ítem</th><th class="num">Cantidad</th><th><span class="sr">Quitar</span></th></tr></thead>
+        <tbody id="pendientes"></tbody>
+      </table>
+      <p id="vacio" class="vacio">Agrega ítems con el botón +.</p>
+
+      <div class="acciones">
+        <button id="guardar" class="boton" type="button" disabled>GUARDAR</button>
+        <p id="error" class="error" role="alert"></p>
+      </div>
+    </section>
+
+    <section class="guardadas" aria-labelledby="titulo-guardadas">
+      <h2 id="titulo-guardadas">Distribuciones guardadas</h2>
+      <p id="sin-cards" class="vacio">Todavía no hay distribuciones guardadas.</p>
+      <div id="cards" class="cards"></div>
+    </section>
+  </main>
+
+  <script src="js/catalogo.js"></script>
+  <script src="js/distribucion.js"></script>
+</body>
+</html>
