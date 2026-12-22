@@ -9,12 +9,21 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="css/distribucion.css">
+  <script src="../js/config.js"></script>
 </head>
 <body>
   <main class="distribucion">
+    <section id="acceso" class="acceso tarjeta">
+      <h1 tabindex="-1">Distribución de premios</h1>
+      <p>Entra con la cuenta de distribuidor autorizada.</p>
+      <div id="boton-google" class="boton-google"></div>
+      <p id="error-acceso" class="error" role="alert"></p>
+    </section>
+
+    <div id="contenido" hidden>
     <header class="cabecera">
       <h1 tabindex="-1">Distribución de premios</h1>
-      <p class="aviso-giro">Gira el celular en horizontal para ver todo mejor.</p>
+      <p class="aviso-giro"><span id="correo"></span> · Gira el celular en horizontal para ver todo mejor.</p>
     </header>
 
     <section class="formulario tarjeta" aria-labelledby="titulo-form">
@@ -56,8 +65,10 @@
       <p id="sin-cards" class="vacio">Todavía no hay distribuciones guardadas.</p>
       <div id="cards" class="cards"></div>
     </section>
+    </div>
   </main>
 
+  <script src="../js/sesion.js"></script>
   <script src="js/catalogo.js"></script>
   <script src="js/distribucion.js"></script>
 </body>

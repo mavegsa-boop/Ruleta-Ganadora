@@ -50,3 +50,9 @@
 /* base.css limita main a una columna de celular; aquí se usa todo el ancho en horizontal. */
 main.distribucion { display: block; max-width: 1180px; width: 100%; margin: 0 auto; }
 .campo select option { color: var(--azul-hondo); background: var(--blanco); }
+
+.acceso { max-width: 460px; margin: 40px auto 0; text-align: center; }
+.acceso h1 { color: var(--azul-hondo); font-size: 28px; margin-bottom: 10px; }
+.acceso p { margin-bottom: 14px; }
+.acceso .error { margin-top: 12px; }
+.boton-google { display: flex; justify-content: center; min-height: 44px; }

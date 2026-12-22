@@ -1,46 +1,53 @@
-// Distribución: arma una lista de ítems por sucursal y la guarda como card en estado Enviado.
-// Una card por sucursal: si ya existe, GUARDAR agrega los ítems a esa card.
-// Por ahora se guarda en este navegador (localStorage). Falta conectarlo a la hoja.
+// Distribución: entra con Google (solo cuentas de distribuidor) y guarda cada sucursal como card en estado Enviado.
+// Una card por sucursal. Las cards viven en la hoja Distribuciones del Apps Script.
 (() => {
   const $ = (id) => document.getElementById(id);
-  const CLAVE = 'ruleta_distribuciones_v1';
+  let credencial = "";
   let pendientes = [];
-  let guardadas = leer();
 
-  function leer() {
-    try { return JSON.parse(localStorage.getItem(CLAVE)) || []; } catch { return []; }
+  async function pedir(accion, datos = {}) {
+    let r;
+    try {
+      r = await fetch(window.CONFIG.urlAppsScript, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ accion, credencial, ...datos })
+      });
+    } catch {
+      throw new Error("No pudimos conectarnos. Revisa tu internet y vuelve a intentar.");
+    }
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || "Algo falló. Vuelve a intentar.");
+    return j;
   }
-  function escribir() { localStorage.setItem(CLAVE, JSON.stringify(guardadas)); }
 
-  function llenar(select, lista) {
-    select.replaceChildren(...lista.map((v) => new Option(v, v)));
+  function celda(t, clase) {
+    const td = document.createElement("td");
+    td.textContent = t;
+    if (clase) td.className = clase;
+    return td;
   }
 
   function pintarPendientes() {
-    const cuerpo = $("pendientes");
-    cuerpo.replaceChildren(...pendientes.map((p, i) => {
+    $("pendientes").replaceChildren(...pendientes.map((p, i) => {
       const tr = document.createElement("tr");
-      tr.append(celda(p.marca), celda(p.item), celdaNum(p.cantidad));
-      const td = document.createElement("td");
       const quitar = document.createElement("button");
       quitar.className = "quitar";
       quitar.type = "button";
       quitar.textContent = "Quitar";
       quitar.addEventListener("click", () => { pendientes.splice(i, 1); pintarPendientes(); });
+      const td = document.createElement("td");
       td.append(quitar);
-      tr.append(td);
+      tr.append(celda(p.marca), celda(p.item), celda(String(p.cantidad), "num"), td);
       return tr;
     }));
     $("vacio").hidden = pendientes.length > 0;
     $("guardar").disabled = pendientes.length === 0;
   }
 
-  function celda(t) { const td = document.createElement("td"); td.textContent = t; return td; }
-  function celdaNum(n) { const td = celda(String(n)); td.className = "num"; return td; }
-
-  function pintarCards() {
-    $("sin-cards").hidden = guardadas.length > 0;
-    $("cards").replaceChildren(...guardadas.map((c) => {
+  function pintarCards(cards) {
+    $("sin-cards").hidden = cards.length > 0;
+    $("cards").replaceChildren(...cards.map((c) => {
       const card = document.createElement("article");
       card.className = "card";
       const cab = document.createElement("header");
@@ -68,8 +75,18 @@
     }));
   }
 
-  function ahoraTexto() {
-    return new Date().toLocaleString("es-PE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  async function entrar(token) {
+    credencial = token;
+    $("error-acceso").textContent = "";
+    try {
+      const r = await pedir("distribucionLogin");
+      $("correo").textContent = r.correo;
+      $("acceso").hidden = true;
+      $("contenido").hidden = false;
+      pintarCards(r.cards);
+    } catch (e) {
+      $("error-acceso").textContent = e.message;
+    }
   }
 
   $("agregar").addEventListener("click", () => {
@@ -87,7 +104,7 @@
 
   $("sucursal").addEventListener("change", () => {
     if (pendientes.length && !confirm("Cambiar de sucursal borra los ítems que aún no guardaste. ¿Continuar?")) {
-      $("sucursal").value = $("sucursal").dataset.anterior || $("sucursal").value;
+      $("sucursal").value = $("sucursal").dataset.anterior;
       return;
     }
     pendientes = [];
@@ -95,30 +112,24 @@
     pintarPendientes();
   });
 
-  $("guardar").addEventListener("click", () => {
-    const sucursal = $("sucursal").value;
-    const ahora = ahoraTexto();
-    let card = guardadas.find((c) => c.sucursal === sucursal);
-    if (!card) {
-      card = { sucursal, estado: "Enviado", items: [], actualizada: ahora };
-      guardadas.push(card);
+  $("guardar").addEventListener("click", async () => {
+    $("error").textContent = "";
+    $("guardar").disabled = true;
+    try {
+      const r = await pedir("distribucionGuardar", { sucursal: $("sucursal").value, items: pendientes });
+      pendientes = [];
+      pintarPendientes();
+      pintarCards(r.cards);
+    } catch (e) {
+      $("error").textContent = e.message;
+      $("guardar").disabled = pendientes.length === 0;
     }
-    pendientes.forEach((p) => {
-      const igual = card.items.find((it) => it.marca === p.marca && it.item === p.item);
-      if (igual) igual.cantidad += p.cantidad; else card.items.push({ ...p });
-    });
-    card.estado = "Enviado";
-    card.actualizada = ahora;
-    escribir();
-    pendientes = [];
-    pintarPendientes();
-    pintarCards();
   });
 
-  llenar($("sucursal"), window.CATALOGO.sucursales);
-  llenar($("marca"), window.CATALOGO.marcas);
-  llenar($("item"), window.CATALOGO.items);
+  window.CATALOGO && [["sucursal", CATALOGO.sucursales], ["marca", CATALOGO.marcas], ["item", CATALOGO.items]]
+    .forEach(([id, lista]) => $(id).replaceChildren(...lista.map((v) => new Option(v, v))));
   $("sucursal").dataset.anterior = $("sucursal").value;
   pintarPendientes();
-  pintarCards();
+
+  Sesion.preparar($("boton-google"), entrar).catch((e) => { $("error-acceso").textContent = e.message; });
 })();
