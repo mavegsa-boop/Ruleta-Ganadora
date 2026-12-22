@@ -61,7 +61,7 @@
       lista.replaceChildren(...c.items.map((it) => {
         const li = document.createElement("li");
         const izq = document.createElement("span");
-        izq.textContent = `${it.marca} · ${it.item}`;
+        izq.textContent = `${it.marca} · ${it.item}` + (it.estado === "Confirmada" ? " (llegó)" : "");
         const der = document.createElement("strong");
         der.textContent = `× ${it.cantidad}`;
         li.append(izq, der);
@@ -71,6 +71,25 @@
       fecha.className = "fecha";
       fecha.textContent = `Actualizada: ${c.actualizada}`;
       card.append(cab, lista, fecha);
+      if (c.estado === "Enviado") {
+        const llego = document.createElement("button");
+        llego.className = "boton llego";
+        llego.type = "button";
+        llego.textContent = "Llegó a sucursal";
+        llego.addEventListener("click", async () => {
+          if (!confirm(`¿Confirmas que llegaron los ítems a ${c.sucursal}? Se suman al stock.`)) return;
+          llego.disabled = true;
+          $("error").textContent = "";
+          try {
+            const r = await pedir("distribucionConfirmar", { sucursal: c.sucursal });
+            pintarCards(r.cards);
+          } catch (e) {
+            $("error").textContent = e.message;
+            llego.disabled = false;
+          }
+        });
+        card.append(llego);
+      }
       return card;
     }));
   }
