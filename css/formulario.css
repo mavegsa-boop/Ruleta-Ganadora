@@ -56,3 +56,4 @@
   line-height: 46px;
 }
 .factura-serie output { background: #eef4f8; text-align: center; }
+.factura-fila select { padding-right: 28px; }

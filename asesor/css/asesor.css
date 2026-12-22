@@ -20,8 +20,8 @@
 .tabla tbody tr { cursor: pointer; }
 .tabla tbody tr:hover, .tabla tbody tr:focus { background: #eef4f8; }
 .tabla .vencido { color: var(--rojo); }
-.detalle { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 16px; }
+.detalle { margin: 0 0 14px; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 16px; }
 .detalle dt { font-weight: 700; }
 .detalle dd { margin: 0; overflow-wrap: anywhere; }
-.acciones { display: flex; flex-direction: column; gap: 10px; }
+.acciones { display: flex; margin-top: 4px; flex-direction: column; gap: 10px; }
 .acciones .boton { margin-top: 0; }
