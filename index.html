@@ -49,11 +49,6 @@
           <p id="error-celular" class="campo-error"></p>
         </div>
         <div class="campo">
-          <label for="dni">DNI</label>
-          <input id="dni" name="dni" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="8 dígitos" aria-describedby="error-dni">
-          <p id="error-dni" class="campo-error"></p>
-        </div>
-        <div class="campo">
           <label for="sucursal">Sucursal</label>
           <select id="sucursal" name="sucursal" aria-describedby="error-sucursal"></select>
           <p id="error-sucursal" class="campo-error"></p>
@@ -64,8 +59,7 @@
             <label class="factura-tipo">
               <span>Tipo</span>
               <select id="tipo" name="tipo" aria-describedby="error-factura">
-                <option value="">Elige</option>
-                <option value="FV">Factura (FV)</option>
+                <option value="FV" selected>Factura (FV)</option>
                 <option value="BV">Boleta (BV)</option>
               </select>
             </label>

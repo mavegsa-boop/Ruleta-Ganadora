@@ -69,7 +69,7 @@
       const r = await pedir("asesorDetalle", { token });
       const e = r.entrega;
       const datos = [
-        ["Cliente", e.nombre], ["Correo", e.correo], ["Celular", e.celular], ["DNI", e.dni],
+        ["Cliente", e.nombre], ["Correo", e.correo], ["Celular", e.celular],
         ["Comprobante", e.factura], ["Sucursal", e.sucursal], ["Premio", e.premio]
       ];
       $("detalle").replaceChildren(...datos.flatMap(([t, v]) => {

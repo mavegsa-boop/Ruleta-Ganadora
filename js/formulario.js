@@ -2,13 +2,12 @@
 // La serie de la factura sale de la sucursal; el cliente solo elige tipo y número.
 window.Formulario = (() => {
   const $ = (id) => document.getElementById(id);
-  const CAMPOS = ["nombre", "celular", "dni", "sucursal", "tipo", "correlativo"];
+  const CAMPOS = ["nombre", "celular", "sucursal", "tipo", "correlativo"];
   let series = {};
 
   const reglas = {
     nombre: (v) => (v.length >= 3 ? "" : "Escribe tu nombre y apellido."),
     celular: (v) => (/^9\d{8}$/.test(v) ? "" : "El celular tiene 9 dígitos y empieza con 9."),
-    dni: (v) => (/^\d{8}$/.test(v) ? "" : "El DNI debe tener 8 dígitos."),
     sucursal: (v) => (v ? "" : "Elige la sucursal donde compraste."),
     tipo: (v) => (v ? "" : "Elige si tu comprobante es factura o boleta."),
     correlativo: (v) => (/^\d{1,7}$/.test(v) ? "" : "Escribe el número del comprobante, hasta 7 dígitos.")
@@ -17,7 +16,6 @@ window.Formulario = (() => {
   const leer = () => ({
     nombre: $("nombre").value.trim().replace(/\s+/g, " "),
     celular: $("celular").value.replace(/\D/g, ""),
-    dni: $("dni").value.trim(),
     sucursal: $("sucursal").value,
     tipo: $("tipo").value,
     correlativo: $("correlativo").value.replace(/\D/g, "")
@@ -46,7 +44,7 @@ window.Formulario = (() => {
 
   return {
     preparar(alEnviar) {
-      ["celular", "dni", "correlativo"].forEach((id) => {
+      ["celular", "correlativo"].forEach((id) => {
         $(id).addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, ""); });
       });
       CAMPOS.forEach((campo) => $(campo).addEventListener("input", () => mostrarError(campo, "")));
