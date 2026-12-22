@@ -36,7 +36,7 @@
     cuerpo.replaceChildren(...pendientes.map((p) => {
       const tr = document.createElement("tr");
       tr.tabIndex = 0;
-      tr.append(celda(p.fecha), celda(p.nombre), celda(p.premio), celda(p.factura));
+      tr.append(celda(p.fecha), celda(p.sucursal), celda(p.nombre), celda(p.premio), celda(p.factura));
       if (p.vencido) tr.querySelector("td").classList.add("vencido");
       tr.addEventListener("click", () => abrirGiro(p.token));
       tr.addEventListener("keydown", (e) => { if (e.key === "Enter") abrirGiro(p.token); });
