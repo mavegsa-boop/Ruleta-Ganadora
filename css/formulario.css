@@ -39,7 +39,7 @@
 
 .factura { border: 0; margin: 0; padding: 0; }
 .factura legend { padding: 0; margin-bottom: 6px; font-weight: 700; font-size: 17px; }
-.factura-fila { display: grid; grid-template-columns: 1.1fr .8fr 1.3fr; gap: 8px; align-items: end; }
+.factura-fila { display: grid; grid-template-columns: 1.35fr .8fr 1.15fr; gap: 8px; align-items: end; }
 .factura-fila label span { display: block; margin-bottom: 4px; font-size: 15px; font-weight: 700; }
 .factura-fila select,
 .factura-fila input,
@@ -56,4 +56,4 @@
   line-height: 46px;
 }
 .factura-serie output { background: #eef4f8; text-align: center; }
-.factura-fila select { padding-right: 28px; }
+.factura-fila select { padding: 0 4px 0 10px; }
