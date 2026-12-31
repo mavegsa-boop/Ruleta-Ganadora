@@ -25,3 +25,10 @@
 .detalle dd { margin: 0; overflow-wrap: anywhere; }
 .acciones { display: flex; margin-top: 4px; flex-direction: column; gap: 10px; }
 .acciones .boton { margin-top: 0; }
+.acciones[hidden] { display: none; }
+.salida label { margin-top: 0; }
+.salida select {
+  width: 100%; height: 50px; padding: 0 10px; border: 2px solid #7d95a6; border-radius: 10px; background: var(--blanco);
+  font: 600 18px "Baloo 2", system-ui, sans-serif; color: var(--azul-hondo);
+}
+.ayuda { margin: 6px 0 0; font-size: 16px; }

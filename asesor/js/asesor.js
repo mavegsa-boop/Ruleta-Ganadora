@@ -1,4 +1,4 @@
-// Página del asesor: entra con su clave, ve los premios pendientes de su tienda y valida o rechaza cada giro.
+// Página del asesor: entra con su clave, ve los premios pendientes, indica de qué sucursal sale el premio y valida o rechaza cada giro.
 // La clave se guarda solo en memoria. Todos los datos los valida el Apps Script.
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -8,6 +8,8 @@
   let clave = "";
   let asesor = null;
   let actual = null;
+  let salidas = [];
+  let premioActual = "";
 
   async function pedir(accion, datos = {}) {
     let r;
@@ -61,6 +63,27 @@
     ir("lista");
   }
 
+  // Lista obligatoria: empieza sin elegir. Las sucursales sin ese premio no se pueden marcar.
+  function pintarSalidas(lista) {
+    salidas = lista || [];
+    const opcion = (texto, valor, apagada) => {
+      const o = document.createElement("option");
+      o.textContent = texto; o.value = valor; o.disabled = Boolean(apagada);
+      return o;
+    };
+    $("salida").replaceChildren(opcion("Elige la sucursal", ""), ...salidas.map((s) =>
+      opcion(s.sucursal + (s.factura ? " (factura)" : s.disponible ? "" : " (sin stock)"), s.sucursal, !s.disponible)));
+    $("salida").value = "";
+    elegirSalida();
+    if (!salidas.length) $("ayuda-salida").textContent = "Falta publicar la nueva versión del Apps Script.";
+  }
+
+  function elegirSalida() {
+    const s = salidas.find((x) => x.sucursal === $("salida").value);
+    $("validar").disabled = !s;
+    $("ayuda-salida").textContent = s ? `Entrega: ${premioActual} · ${s.marca}` : "Elígela para poder validar.";
+  }
+
   async function abrirGiro(token) {
     actual = token;
     $("error-detalle").textContent = "";
@@ -77,6 +100,8 @@
         const dd = document.createElement("dd"); dd.textContent = v || "";
         return [dt, dd];
       }));
+      premioActual = e.premio.split(" · ")[0];
+      pintarSalidas(r.salidas);
       const pendiente = e.estado === "PENDIENTE";
       $("acciones").hidden = !pendiente;
       $("estado-entrega").hidden = pendiente;
@@ -88,17 +113,18 @@
     }
   }
 
-  async function decidir(accion) {
-    const botones = [$("validar"), $("rechazar")];
+  async function decidir(accion, datos = {}) {
+    const botones = [$("validar"), $("rechazar"), $("salida")];
     botones.forEach((b) => { b.disabled = true; });
     $("error-detalle").textContent = "";
     try {
-      await pedir(accion, { token: actual });
+      await pedir(accion, { token: actual, ...datos });
       await cargarLista();
     } catch (err) {
       $("error-detalle").textContent = err.message;
     } finally {
       botones.forEach((b) => { b.disabled = false; });
+      $("validar").disabled = !$("salida").value;
     }
   }
 
@@ -119,7 +145,8 @@
   });
 
   $("actualizar").addEventListener("click", () => cargarLista().catch((err) => alert(err.message)));
-  $("validar").addEventListener("click", () => decidir("asesorValidar"));
+  $("validar").addEventListener("click", () => decidir("asesorValidar", { sucursalEntrega: $("salida").value }));
+  $("salida").addEventListener("change", elegirSalida);
   $("rechazar").addEventListener("click", () => {
     if (confirm("¿Rechazar este premio? La unidad vuelve al stock.")) decidir("asesorRechazar");
   });

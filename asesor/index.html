@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#00619f">
   <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="css/asesor.css">
+  <link rel="stylesheet" href="css/asesor.css?v=4">
 </head>
 <body>
   <main class="asesor">
@@ -28,7 +28,7 @@
     <section id="pantalla-lista" class="tarjeta" hidden>
       <h1 tabindex="-1">Premios pendientes</h1>
       <p id="info-asesor" class="info"></p>
-      <p id="sin-pendientes" class="info" hidden>No hay premios pendientes en tu tienda.</p>
+      <p id="sin-pendientes" class="info" hidden>No hay premios pendientes.</p>
       <div class="tabla-wrap">
         <table id="tabla-pendientes" class="tabla" hidden>
           <thead><tr><th>Hora</th><th>Sucursal</th><th>Cliente</th><th>Premio</th><th>Comprobante</th></tr></thead>
@@ -44,7 +44,12 @@
       <dl id="detalle" class="detalle"></dl>
       <p id="estado-entrega" class="estado" hidden></p>
       <div id="acciones" class="acciones">
-        <button id="validar" class="boton" type="button">Validar entrega</button>
+        <div class="salida">
+          <label for="salida">¿De qué sucursal sale el premio?</label>
+          <select id="salida" required aria-describedby="ayuda-salida"></select>
+          <p id="ayuda-salida" class="ayuda" aria-live="polite"></p>
+        </div>
+        <button id="validar" class="boton" type="button" disabled>Validar entrega</button>
         <button id="rechazar" class="boton peligro" type="button">Rechazar</button>
       </div>
       <button id="volver" class="enlace" type="button">Volver a la lista</button>
@@ -53,6 +58,6 @@
   </main>
 
   <script src="../js/config.js"></script>
-  <script src="js/asesor.js"></script>
+  <script src="js/asesor.js?v=4"></script>
 </body>
 </html>

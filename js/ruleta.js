@@ -97,12 +97,12 @@ window.Ruleta = (() => {
   }
 
   return {
-    // Cada premio sale una sola vez. Si hay pocos, el resto de casillas es RULETA DE LA SUERTE (sin premio).
+    // Cada premio sale una sola vez. Si hay pocos, el resto de casillas es SIGUE INTENTANDO. Siempre hay al menos una.
     ponerPremios(premios) {
       const unicos = [];
       premios.forEach((p) => { if (!unicos.some((u) => u.id === p.id)) unicos.push(p); });
       aspas = [...unicos];
-      while (aspas.length < MINIMO_ASPAS) aspas.push({ id: "SUERTE", nombre: "RULETA DE LA SUERTE", suerte: true });
+      do aspas.push({ id: "SIGUE", nombre: "SIGUE INTENTANDO", sinPremio: true }); while (aspas.length < MINIMO_ASPAS);
       dibujar();
     },
     empezar() { disco.classList.add("girando"); },
@@ -110,7 +110,7 @@ window.Ruleta = (() => {
     // premio null: la ruleta se detiene en cualquier aspa, sin premio (sigue intentando).
     detenerEn(premio) {
       const paso = 360 / aspas.length;
-      const sinPremio = aspas.flatMap((p, i) => (p.suerte ? [i] : []));
+      const sinPremio = aspas.flatMap((p, i) => (p.sinPremio ? [i] : []));
       const indice = premio ? elegirAspa(premio) : sinPremio[Math.floor(Math.random() * sinPremio.length)];
       const desvio = (Math.random() - 0.5) * paso * 0.6;
       const actual = congelar();
