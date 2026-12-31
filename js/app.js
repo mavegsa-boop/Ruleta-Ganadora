@@ -45,7 +45,7 @@
       const r = await Api.iniciar(token);
       cliente = { nombre: r.nombre, sucursal: r.sucursal, factura: r.factura };
       if (r.estado === "jugado") {
-        Premio.jugado({ ...cliente, premio: r.premio, token: r.token, entrega: r.entrega });
+        Premio.jugado({ ...cliente, premio: r.premio, token: r.token, vence: r.vence, entrega: r.entrega });
       } else if (r.estado === "espera") {
         Premio.espera({ hasta: r.hasta });
       } else if (r.estado === "registrado") {
@@ -91,14 +91,14 @@
       Premio.perdio({ hasta: r.hasta });
       return;
     }
-    ganado = r.premio;
+    ganado = { premio: r.premio, token: r.token, vence: r.vence };
     $("titulo-ruleta").textContent = "¡Ganaste!";
     $("girar").textContent = "Ver mi premio";
-    Premio.ganado({ ...cliente, premio: ganado, token: r.token });
+    Premio.ganado({ ...cliente, ...ganado });
   }
 
   $("girar").addEventListener("click", () => {
-    if (ganado) Premio.ganado({ ...cliente, premio: ganado, token: "" });
+    if (ganado) Premio.ganado({ ...cliente, ...ganado });
     else conBoton($("girar"), "Girando…", $("error-ruleta"), girar);
   });
 

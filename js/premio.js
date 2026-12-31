@@ -20,7 +20,7 @@ window.Premio = (() => {
     return new URL(`asesor/?t=${encodeURIComponent(token)}`, location.href).href;
   }
 
-  function mostrar({ titulo, texto, premio, detalle, token, bloque, espera, confeti = false, cerrar = true }) {
+  function mostrar({ titulo, texto, premio, detalle, token, vence, bloque, espera, confeti = false, cerrar = true }) {
     $("premio-titulo").textContent = titulo;
     $("premio-texto").textContent = texto || "";
     $("premio-nombre").textContent = premio || "";
@@ -30,7 +30,10 @@ window.Premio = (() => {
     $("premio-espera").hidden = !espera;
     const conQR = Boolean(token) && bloque !== false;
     $("bloque-asesor").hidden = !conQR;
-    if (conQR) $("qr").src = URL_QR + encodeURIComponent(enlaceAsesor(token));
+    if (conQR) {
+      $("qr").src = URL_QR + encodeURIComponent(enlaceAsesor(token));
+      $("qr-vence").textContent = vence ? `Recógelo hasta el ${vence}.` : "Tienes 48 horas para recogerlo.";
+    }
     $("cerrar-premio").hidden = !cerrar;
     if (confeti) lanzarConfeti();
     $("premio").showModal();
@@ -40,7 +43,7 @@ window.Premio = (() => {
 
   return {
     // Ganó: el premio y el código para el asesor.
-    ganado({ premio, nombre, sucursal, factura, token }) {
+    ganado({ premio, nombre, sucursal, factura, token, vence }) {
       const primero = (nombre || "").split(" ")[0];
       mostrar({
         titulo: primero ? `¡Felicitaciones, ${primero}!` : "¡Felicitaciones!",
@@ -48,11 +51,12 @@ window.Premio = (() => {
         premio: premio.nombre,
         detalle: [sucursal, factura && `Comprobante ${factura}`].filter(Boolean).join("\n"),
         token,
+        vence,
         confeti: true
       });
     },
     // Ya ganó antes: muestra el estado de su premio.
-    jugado({ premio, sucursal, factura, token, entrega }) {
+    jugado({ premio, sucursal, factura, token, vence, entrega }) {
       const textos = {
         PENDIENTE: ["Tu premio está listo", "Acércate a la tienda y muestra este código."],
         VALIDADO: ["Premio entregado", "Tu premio ya fue entregado en tienda."],
@@ -65,6 +69,7 @@ window.Premio = (() => {
         premio: premio.nombre,
         detalle: [sucursal, factura && `Comprobante ${factura}`].filter(Boolean).join("\n"),
         token: entrega === "PENDIENTE" ? token : "",
+        vence,
         bloque: entrega === "PENDIENTE"
       });
     },
